@@ -149,7 +149,7 @@ export function About() {
                 <div>
                   <h3 className="font-semibold text-foreground text-base">Anticipación</h3>
                   <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                    No espero a que aparezca la enfermedad; intervengo en sus causas para cambiar su curso.
+                    Aprende a prevenir, descubre cómo cuidarte.
                   </p>
                 </div>
               </div>
@@ -164,7 +164,7 @@ export function About() {
                 <div>
                   <h3 className="font-semibold text-foreground text-base">Longevidad Activa</h3>
                   <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                    El objetivo real no es solo sumar años, sino vivirlos con absoluta calidad, autonomía y bienestar.
+                    El propósito real es vivir cada etapa con plenitud, autonomía y bienestar.
                   </p>
                 </div>
               </div>
@@ -188,7 +188,7 @@ export function About() {
             {/* Cierre */}
             <div className="pt-6 border-t border-primary/10">
               <p className="italic text-primary font-medium text-lg leading-relaxed">
-                "Prevenir no es seguir una lista de consejos; es tomar decisiones cotidianas que transformen tu vida."
+                "Prevenir es tomar mejores decisiones y construir una vida más saludable."
               </p>
             </div>
           </div>
