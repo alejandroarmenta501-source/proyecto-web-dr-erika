@@ -13,6 +13,10 @@ const ABOUT_IMAGES = [
     src: "/images/dra-erika_banner2.jpg",
     alt: "Dra. Erika Zabaleta en consulta médica",
   },
+  {
+    src: "/images/dra-erika_banner3.jpg",
+    alt: "Dra. Erika Zabaleta, atención médica preventiva",
+  },
 ]
 
 export function About() {
