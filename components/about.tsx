@@ -1,9 +1,56 @@
 "use client"
 
+import { useState, useEffect, useRef, type TouchEvent } from "react"
 import Image from "next/image"
 import { Shield, Heart, Activity } from "lucide-react"
 
+const ABOUT_IMAGES = [
+  {
+    src: "/images/dra-erika_banner1.jpg",
+    alt: "Dra. Erika Zabaleta, médica internista",
+  },
+  {
+    src: "/images/dra-erika_banner2.jpg",
+    alt: "Dra. Erika Zabaleta en consulta médica",
+  },
+]
+
 export function About() {
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+  const touchStartX = useRef<number | null>(null)
+  const touchStartY = useRef<number | null>(null)
+
+  useEffect(() => {
+    if (isPaused) return
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % ABOUT_IMAGES.length)
+    }, 4800)
+    return () => clearInterval(interval)
+  }, [isPaused])
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    setIsPaused(true)
+    touchStartX.current = e.touches[0].clientX
+    touchStartY.current = e.touches[0].clientY
+  }
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current !== null && touchStartY.current !== null) {
+      const deltaX = e.changedTouches[0].clientX - touchStartX.current
+      const deltaY = e.changedTouches[0].clientY - touchStartY.current
+      if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+        setCurrentIndex((prev) =>
+          deltaX < 0
+            ? (prev + 1) % ABOUT_IMAGES.length
+            : (prev - 1 + ABOUT_IMAGES.length) % ABOUT_IMAGES.length
+        )
+      }
+    }
+    touchStartX.current = null
+    touchStartY.current = null
+    setIsPaused(false)
+  }
   return (
     <section id="sobre-mi" className="py-24 bg-primary/5 scroll-mt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -21,15 +68,53 @@ export function About() {
           {/* Image - Left Column */}
           <div className="relative aspect-[3/4] max-w-md mx-auto w-full">
             <div className="absolute -inset-3 bg-primary/15 rounded-3xl rotate-2 transition-transform" />
-            <div className="relative h-full w-full overflow-hidden rounded-3xl shadow-md">
-              <Image
-                src="/images/Fotos_ErikaWeb-10.jpg"
-                alt="Dra. Erika Zabaleta, médica internista"
-                fill
-                className="object-cover"
-                sizes="(max-w-md) 100vw, 50vw"
-                priority
-              />
+            <div
+              className="relative h-full w-full overflow-hidden rounded-3xl shadow-md touch-pan-y select-none"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              onTouchCancel={() => setIsPaused(false)}
+            >
+              <div
+                className="flex h-full w-full transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+              >
+                {ABOUT_IMAGES.map((img, index) => (
+                  <div key={img.src} className="relative h-full w-full flex-shrink-0">
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      className="object-cover object-[50%_20%]"
+                      sizes="(max-w-md) 100vw, 50vw"
+                      priority={index === 0}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Indicadores discretos */}
+              <div
+                className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10 rounded-full bg-black/20 px-2.5 py-1.5 backdrop-blur-sm"
+                role="tablist"
+                aria-label="Selector de imagen"
+              >
+                {ABOUT_IMAGES.map((img, index) => (
+                  <button
+                    key={img.src}
+                    type="button"
+                    onClick={() => setCurrentIndex(index)}
+                    aria-label={`Ver imagen ${index + 1}`}
+                    aria-selected={currentIndex === index}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      currentIndex === index
+                        ? "w-5 bg-white"
+                        : "w-1.5 bg-white/60 hover:bg-white/80"
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
 
