@@ -78,7 +78,7 @@ export function CTA() {
                 </div>
                 <div>
                   <p className="text-sm text-primary-foreground/60">Ubicación</p>
-                  <p className="font-medium">Centro Médico Especializado</p>
+                  <p className="font-medium">Unidad Médica Plaza Jardín - IPS Natalis, Carrera 21 #21-153 - Consultorio 209</p>
                 </div>
               </div>
             </div>
